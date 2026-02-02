@@ -1,0 +1,40 @@
+eval "$(oh-my-posh init zsh --config ~/.mytheme.omp.json)"
+
+source ~/zsh-autocomplete
+
+export GPG_TTY=$(tty)
+
+alias nv="nvim"
+alias neov="neovide --no-vsync"
+alias gll="git log --oneline"
+alias lzg="lazygit"
+alias cdf="./.scripts/cd-fzf.sh"
+alias tmux='tmux -2'
+
+alias gcc="git cherry-pick --continue"
+alias gc="git cherry-pick"
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+export NVM_DIR="$HOME/.nvm"
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+source ~/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+bindkey '^n' autosuggest-accept
+
+
+# bun completions
+[ -s "/Users/admin/.bun/_bun" ] && source "/Users/admin/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Go binaries
+export PATH=$PATH:$(go env GOPATH)/bin
+
+# Added by Antigravity
+export PATH="/Users/admin/.antigravity/antigravity/bin:$PATH"
