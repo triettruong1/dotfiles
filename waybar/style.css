@@ -3,7 +3,7 @@
    black · white · grey, with a light-orange accent (#E8A15D)
    ───────────────────────────────────────────────────────────── */
 
-@define-color bg        rgba(0, 0, 0, 0.32);
+@define-color bg        rgba(0, 0, 0, 0.55);
 @define-color bg-solid  rgba(14, 14, 14, 0.88);
 @define-color fg        #ededed;
 @define-color muted     #9a9a9a;
@@ -15,7 +15,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font", "MesloLGS NF", monospace;
-    font-size: 12.5px;
+    font-size: 15px;
     font-weight: 500;
     min-height: 0;
     border: none;
@@ -50,7 +50,7 @@ window#waybar {
     padding: 0 6px;
     margin: 0;
     color: @dim;
-    font-size: 9px;
+    font-size: 11px;
     transition: color 150ms ease, font-size 150ms ease;
 }
 
@@ -60,7 +60,7 @@ window#waybar {
 
 #workspaces button.active {
     color: @accent;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 #workspaces button.urgent {
@@ -69,7 +69,7 @@ window#waybar {
 
 /* ── Focused window title ────────────────────────────────── */
 #window {
-    color: @muted;
+    color: @accent;
     padding: 0 10px 0 6px;
 }
 
@@ -80,7 +80,7 @@ window#waybar.empty #window {
 
 /* ── Clock (center) ──────────────────────────────────────── */
 #clock {
-    color: @fg;
+    color: @accent;
     font-weight: 600;
     letter-spacing: 0.4px;
     padding: 0 14px;
@@ -93,7 +93,7 @@ window#waybar.empty #window {
 #network,
 #battery,
 #tray {
-    color: @muted;
+    color: @accent;
     padding: 0 9px;
     transition: color 150ms ease;
 }
