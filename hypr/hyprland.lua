@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────
---  Hyprland — minimal, black/white/grey with a light-orange accent
+--  Hyprland — minimal dark navy with an orange accent.
 --  Keybinds mirror the Aerospace setup from this repo (alt + hjkl).
 --
 --  Hyprland 0.56+ uses this Lua config format; hyprland.conf is no
@@ -35,8 +35,7 @@ local browser  = "google-chrome-stable"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
-    -- the Fedora/GNOME dark wallpaper, same one GNOME was using
-    hl.exec_cmd("swaybg -i /usr/share/backgrounds/gnome/drool-d.svg -m fill")
+    hl.exec_cmd("swaybg -i ~/dotfiles/wallpapers/mountain-diamond.svg -m fill -c 252B37")
     hl.exec_cmd("mako")
     hl.exec_cmd("/usr/libexec/mate-polkit/polkit-mate-authentication-agent-1")
     hl.exec_cmd("nm-applet --indicator")
@@ -59,7 +58,7 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Palette: bg #0E0E0E · fg #EDEDED · muted #9A9A9A · accent #E8A15D
+-- Palette: bg #252B37 · fg #C5CCD8 · muted #7C8699 · accent #E8944A
 hl.config({
     general = {
         gaps_in  = 4,
@@ -68,9 +67,9 @@ hl.config({
         border_size = 2,
 
         col = {
-            -- active: light orange → warm grey gradient. inactive: near-black.
-            active_border   = { colors = { "rgba(E8A15DFF)", "rgba(C98A4CFF)" }, angle = 45 },
-            inactive_border = "rgba(2A2A2AFF)",
+            -- active: sun orange → bronze gradient. inactive: muted navy.
+            active_border   = { colors = { "rgba(E8944AFF)", "rgba(C97F41FF)" }, angle = 45 },
+            inactive_border = "rgba(2E3543FF)",
         },
 
         resize_on_border = true,

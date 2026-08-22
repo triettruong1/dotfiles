@@ -1,150 +1,118 @@
 /* ─────────────────────────────────────────────────────────────
-   Waybar — minimal transparent bar
-   black · white · grey, with a light-orange accent (#E8A15D)
+   Waybar — thin flat bar, dark navy with an orange accent.
+   Palette tracks wallpapers/mountain-diamond.svg.
    ───────────────────────────────────────────────────────────── */
 
-@define-color bg        rgba(0, 0, 0, 0.55);
-@define-color bg-solid  rgba(14, 14, 14, 0.88);
-@define-color fg        #ededed;
-@define-color muted     #9a9a9a;
-@define-color dim       #5c5c5c;
-@define-color accent    #e8a15d;
-@define-color warn      #d9a441;
-@define-color crit      #d4674f;
-@define-color line      rgba(255, 255, 255, 0.07);
+@define-color bg       rgba(30, 35, 45, 0.92);
+@define-color fg       #c5ccd8;   /* values          */
+@define-color muted    #7c8699;   /* labels, clock   */
+@define-color dim      #4a5266;   /* inactive dots   */
+@define-color accent   #e8944a;   /* sun orange      */
+@define-color on-accent #1c212b;  /* text on accent  */
+@define-color warn     #d9a441;
+@define-color crit     #d4674f;
 
 * {
     font-family: "JetBrainsMono Nerd Font", "MesloLGS NF", monospace;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     min-height: 0;
     border: none;
     border-radius: 0;
-    /* kill the default halo waybar draws under labels */
     text-shadow: none;
     box-shadow: none;
 }
 
 window#waybar {
-    background: transparent;
+    background: @bg;
     color: @fg;
 }
 
-/* The bar itself: one translucent rounded slab */
-.modules-left,
-.modules-center,
-.modules-right {
-    background: @bg;
-    border: 1px solid @line;
-    border-radius: 10px;
-    padding: 0 4px;
-}
-
-/* ── Workspaces: dots that grow when active ──────────────── */
+/* ── Workspaces: small dots, far left ────────────────────── */
 #workspaces {
-    padding: 0 2px;
+    padding: 0 8px 0 10px;
 }
 
 #workspaces button {
     all: unset;
-    padding: 0 6px;
-    margin: 0;
+    padding: 0 4px;
     color: @dim;
-    font-size: 11px;
+    font-size: 9px;
     transition: color 150ms ease, font-size 150ms ease;
 }
 
-#workspaces button:hover {
-    color: @muted;
+#workspaces button:hover  { color: @muted; }
+#workspaces button.active { color: @accent; font-size: 11px; }
+#workspaces button.urgent { color: @crit; }
+
+/* ── Stat modules ────────────────────────────────────────── */
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#backlight,
+#battery {
+    padding: 0 10px;
+    color: @fg;
 }
 
-#workspaces button.active {
-    color: @accent;
-    font-size: 13px;
-}
-
-#workspaces button.urgent {
-    color: @crit;
-}
-
-/* ── Focused window title ────────────────────────────────── */
-#window {
-    color: @accent;
-    padding: 0 10px 0 6px;
-}
-
-window#waybar.empty #window {
-    color: transparent;
-    background: transparent;
+/* Alternating emphasis: filled accent blocks, like the reference bar.
+   These read as highlights only because their neighbours are plain. */
+#memory,
+#network,
+#battery {
+    background: @accent;
+    color: @on-accent;
+    font-weight: 700;
 }
 
 /* ── Clock (center) ──────────────────────────────────────── */
 #clock {
-    color: @accent;
+    color: @muted;
     font-weight: 600;
-    letter-spacing: 0.4px;
-    padding: 0 14px;
+    letter-spacing: 0.5px;
+    padding: 0 12px;
 }
 
-/* ── Right-side status modules ───────────────────────────── */
-#cpu,
-#memory,
-#pulseaudio,
-#network,
-#battery,
-#tray {
-    color: @accent;
-    padding: 0 9px;
-    transition: color 150ms ease;
+/* ── Semantic states win over the accent blocks ──────────── */
+#temperature.critical {
+    background: @crit;
+    color: @on-accent;
 }
 
-#cpu:hover,
-#memory:hover,
-#pulseaudio:hover,
-#network:hover,
-#battery:hover {
-    color: @fg;
+#network.disconnected {
+    background: @crit;
+    color: @on-accent;
 }
 
-/* Accent only where it carries meaning */
+#battery.warning:not(.charging) {
+    background: @warn;
+    color: @on-accent;
+}
+
+#battery.critical:not(.charging) {
+    background: @crit;
+    color: @on-accent;
+}
+
 #pulseaudio.muted {
     color: @dim;
 }
 
-#network.disconnected {
-    color: @crit;
-}
-
-#battery.charging,
-#battery.plugged {
-    color: @accent;
-}
-
-#battery.warning:not(.charging) {
-    color: @warn;
-}
-
-#battery.critical:not(.charging) {
-    color: @crit;
-}
-
+/* ── Tray ────────────────────────────────────────────────── */
 #tray {
-    padding: 0 8px 0 6px;
+    padding: 0 10px 0 8px;
 }
 
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-}
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
 
 /* ── Tooltips ────────────────────────────────────────────── */
 tooltip {
-    background: @bg-solid;
-    border: 1px solid @line;
-    border-radius: 8px;
+    background: #1c212b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
 }
 
 tooltip label {

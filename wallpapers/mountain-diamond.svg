@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Minimal line-art: sun over mountains inside a diamond.
+       Dark navy ground, muted bronze linework, one bright orange accent. -->
+  <defs>
+    <!-- diagonal hatching for the lower mountain mass -->
+    <pattern id="hatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#8A5A34" stroke-width="1.1"/>
+    </pattern>
+    <!-- clip so hatching never escapes the mountain silhouette -->
+    <clipPath id="mtnClip">
+      <path d="M 660 700 L 810 470 L 900 590 L 985 455 L 1160 700 Z"/>
+    </clipPath>
+    <clipPath id="lowerDiamond">
+      <path d="M 960 300 L 1260 640 L 960 980 L 660 640 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#252B37"/>
+
+  <g transform="translate(0,20)">
+    <!-- ── sun ─────────────────────────────────────────── -->
+    <circle cx="960" cy="500" r="62" fill="#E8944A"/>
+
+    <!-- ── stars / speckle field above the peaks ────────── -->
+    <g fill="#B8763E">
+      <circle cx="884" cy="360" r="2"/><circle cx="915" cy="342" r="1.6"/>
+      <circle cx="947" cy="356" r="2"/><circle cx="978" cy="338" r="1.6"/>
+      <circle cx="1009" cy="352" r="2"/><circle cx="1040" cy="366" r="1.6"/>
+      <circle cx="899" cy="392" r="1.6"/><circle cx="931" cy="378" r="2"/>
+      <circle cx="963" cy="392" r="1.6"/><circle cx="995" cy="378" r="2"/>
+      <circle cx="1026" cy="392" r="1.6"/>
+      <circle cx="915" cy="418" r="1.6"/><circle cx="947" cy="410" r="1.6"/>
+      <circle cx="979" cy="420" r="1.6"/><circle cx="1011" cy="410" r="1.6"/>
+    </g>
+
+    <!-- four-point sparkles -->
+    <g stroke="#D9884A" stroke-width="1.6" stroke-linecap="round">
+      <path d="M 838 330 v 22 M 827 341 h 22"/>
+      <path d="M 1086 372 v 18 M 1077 381 h 18"/>
+      <path d="M 1062 300 v 14 M 1055 307 h 14"/>
+    </g>
+
+    <!-- ── mountains ───────────────────────────────────── -->
+    <g clip-path="url(#lowerDiamond)">
+      <!-- opaque silhouette first, so the mountains occlude the sun -->
+      <path d="M 660 700 L 810 470 L 900 590 L 985 455 L 1160 700 Z" fill="#252B37"/>
+      <!-- hatched fill below the ridgeline -->
+      <g clip-path="url(#mtnClip)">
+        <rect x="640" y="560" width="540" height="200" fill="url(#hatch)"/>
+      </g>
+      <!-- ridgeline -->
+      <path d="M 660 700 L 810 470 L 900 590 L 985 455 L 1160 700"
+            fill="none" stroke="#C97F41" stroke-width="2.6"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- horizon -->
+      <line x1="660" y1="700" x2="1260" y2="700" stroke="#C97F41" stroke-width="2.2"/>
+
+      <!-- ── water: stacked wave lines ─────────────────── -->
+      <g fill="none" stroke="#B8763E" stroke-width="2" stroke-linecap="round">
+        <path d="M 830 762 q 22 -14 44 0 t 44 0 t 44 0 t 44 0"/>
+        <path d="M 855 800 q 22 -14 44 0 t 44 0 t 44 0"/>
+        <path d="M 880 838 q 22 -14 44 0 t 44 0"/>
+      </g>
+    </g>
+
+    <!-- ── the diamond frame itself ────────────────────── -->
+    <path d="M 960 300 L 1260 640 L 960 980 L 660 640 Z"
+          fill="none" stroke="#C97F41" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- ── small orbs flanking the lower diamond ───────── -->
+    <g fill="none" stroke="#B8763E" stroke-width="1.8">
+      <circle cx="820" cy="756" r="13"/>
+      <circle cx="1112" cy="742" r="11"/>
+    </g>
+    <g fill="#B8763E">
+      <circle cx="766" cy="752" r="4"/>
+      <circle cx="784" cy="752" r="2.4"/>
+    </g>
+    <circle cx="1152" cy="742" r="9" fill="#E8944A"/>
+  </g>
+</svg>
