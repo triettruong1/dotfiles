@@ -24,6 +24,9 @@ export NVM_DIR="$HOME/.nvm"
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# zsh-autocomplete points recent-dirs-file at this directory but never creates
+# it, so every `cd` errors with "no such file or directory" until it exists.
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/zsh"
 source ~/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
