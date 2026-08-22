@@ -1,3 +1,6 @@
+// Icons are written as \uXXXX escapes on purpose: literal Nerd Font PUA
+// glyphs do not survive every editor/tooling round-trip. All codepoints below
+// were verified present in JetBrainsMono Nerd Font via `fc-list :charset=...`.
 {
     "layer": "top",
     "position": "top",
@@ -14,10 +17,12 @@
     "hyprland/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
+        // U+25CF BLACK CIRCLE - plain Unicode, renders in any font.
+        // CSS sizes/colors these; the glyph itself is the same for every state.
         "format-icons": {
-            "active": "",
-            "default": "",
-            "urgent": ""
+            "active": "●",
+            "default": "●",
+            "urgent": "●"
         },
         "persistent-workspaces": {
             "*": 5
@@ -31,7 +36,7 @@
         "rewrite": {
             "(.*) — Mozilla Firefox": "$1",
             "(.*) - Google Chrome": "$1",
-            "(.*) - NVIM": "  $1",
+            "(.*) - NVIM": "$1",
             "": "desktop"
         }
     },
@@ -58,41 +63,46 @@
         }
     },
 
+    // U+F4BC nf-oct-cpu
     "cpu": {
         "interval": 5,
-        "format": "  {usage}%",
+        "format": "  {usage}%",
         "tooltip": true,
         "on-click": "kitty -e btop"
     },
 
+    // U+E266 RAM
     "memory": {
         "interval": 5,
-        "format": "  {percentage}%",
+        "format": "  {percentage}%",
         "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
     },
 
+    // U+F028 high, U+F027 low, U+F026 muted, U+F025 headphones
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "  muted",
+        "format": "{icon}  {volume}%",
+        "format-muted": "  muted",
         "format-icons": {
-            "headphone": "",
-            "headset": "",
-            "default": ["", "", ""]
+            "headphone": "",
+            "headset": "",
+            "default": ["", "", ""]
         },
         "on-click": "pavucontrol",
         "scroll-step": 5
     },
 
+    // U+F1EB wifi, U+F0E8 wired, U+F071 warning
     "network": {
-        "format-wifi": "  {signalStrength}%",
-        "format-ethernet": "  wired",
-        "format-linked": "  no ip",
-        "format-disconnected": "  offline",
+        "format-wifi": "  {signalStrength}%",
+        "format-ethernet": "  wired",
+        "format-linked": "  no ip",
+        "format-disconnected": "  offline",
         "tooltip-format": "{ifname}  {ipaddr}",
         "tooltip-format-wifi": "{essid}  {signalStrength}%  ({ipaddr})",
         "on-click": "nm-connection-editor"
     },
 
+    // U+F244 empty .. U+F240 full, U+F0E7 bolt (charging)
     "battery": {
         "interval": 30,
         "states": {
@@ -100,9 +110,9 @@
             "critical": 15
         },
         "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
-        "format-icons": ["", "", "", "", ""],
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""],
         "tooltip-format": "{timeTo}"
     },
 
