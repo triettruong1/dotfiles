@@ -1,0 +1,153 @@
+/* ─────────────────────────────────────────────────────────────
+   Waybar — minimal transparent bar
+   black · white · grey, with a light-orange accent (#E8A15D)
+   ───────────────────────────────────────────────────────────── */
+
+@define-color bg        rgba(0, 0, 0, 0.32);
+@define-color bg-solid  rgba(14, 14, 14, 0.88);
+@define-color fg        #ededed;
+@define-color muted     #9a9a9a;
+@define-color dim       #5c5c5c;
+@define-color accent    #e8a15d;
+@define-color warn      #d9a441;
+@define-color crit      #d4674f;
+@define-color line      rgba(255, 255, 255, 0.07);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "MesloLGS NF", monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    /* kill the default halo waybar draws under labels */
+    text-shadow: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* The bar itself: one translucent rounded slab */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @bg;
+    border: 1px solid @line;
+    border-radius: 10px;
+    padding: 0 4px;
+}
+
+/* ── Workspaces: dots that grow when active ──────────────── */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    all: unset;
+    padding: 0 6px;
+    margin: 0;
+    color: @dim;
+    font-size: 9px;
+    transition: color 150ms ease, font-size 150ms ease;
+}
+
+#workspaces button:hover {
+    color: @muted;
+}
+
+#workspaces button.active {
+    color: @accent;
+    font-size: 11px;
+}
+
+#workspaces button.urgent {
+    color: @crit;
+}
+
+/* ── Focused window title ────────────────────────────────── */
+#window {
+    color: @muted;
+    padding: 0 10px 0 6px;
+}
+
+window#waybar.empty #window {
+    color: transparent;
+    background: transparent;
+}
+
+/* ── Clock (center) ──────────────────────────────────────── */
+#clock {
+    color: @fg;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 0 14px;
+}
+
+/* ── Right-side status modules ───────────────────────────── */
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    color: @muted;
+    padding: 0 9px;
+    transition: color 150ms ease;
+}
+
+#cpu:hover,
+#memory:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover {
+    color: @fg;
+}
+
+/* Accent only where it carries meaning */
+#pulseaudio.muted {
+    color: @dim;
+}
+
+#network.disconnected {
+    color: @crit;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @accent;
+}
+
+#battery.warning:not(.charging) {
+    color: @warn;
+}
+
+#battery.critical:not(.charging) {
+    color: @crit;
+}
+
+#tray {
+    padding: 0 8px 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ── Tooltips ────────────────────────────────────────────── */
+tooltip {
+    background: @bg-solid;
+    border: 1px solid @line;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 2px;
+}
